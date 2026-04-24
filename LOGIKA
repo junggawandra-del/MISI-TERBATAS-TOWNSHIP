@@ -1,0 +1,165 @@
+-- HANZ PROJECT - TOWNSHIP EDITION
+-- Logic: Separated Saved List Manager & Auto Freeze
+
+-- Inisialisasi Angka Acak Sesi
+math.randomseed(os.time())
+local sessionID = math.random(0, 10000)
+
+-- Fungsi Visual Efek Loading (Tema Township)
+function loadingEffect()
+    gg.toast("🚜 Mempersiapkan Ladang...")
+    gg.sleep(600)
+    gg.toast("📦 Menyusun Logistik Kota...")
+    gg.sleep(600)
+    gg.toast("🏗️ Membangun Infrastruktur...")
+    gg.sleep(600)
+end
+
+-- ========================================================
+-- LOGIKA 1: FROZEN FORTUNE
+-- ========================================================
+function logicFrozenFortune()
+    local items = gg.getListItems()
+    if #items == 0 then
+        gg.alert("❌ Saved List kosong!")
+        return
+    end
+
+    local updateList = {}
+    local count = 0
+
+    for i, v in ipairs(items) do
+        local needsUpdate = false
+        
+        -- Silahkan ubah nilai di bawah ini khusus untuk Frozen Fortune
+        if v.name == "HANZ DATA 1" then 
+            v.value = "6172441Eh"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 2" then 
+            v.value = "4E6E6F67h"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 3" then 
+            v.value = "54747365h"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 4" then 
+            v.value = "6E656B6Fh"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 5" then 
+            v.value = "00000000"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 6" then 
+            v.value = "00000000"
+            needsUpdate = true
+        elseif v.name == "HANZ NILAI POINTER" then 
+            v.value = "0"
+            needsUpdate = true
+        elseif v.name == "HANZ NILAI" then 
+            v.value = "5000"
+            needsUpdate = true
+        end
+
+        if needsUpdate then
+            v.freeze = true 
+            table.insert(updateList, v)
+            count = count + 1
+        end
+    end
+
+    if #updateList > 0 then
+        gg.setValues(updateList)
+        gg.addListItems(updateList) 
+        gg.toast("❄️ FROZEN FORTUNE: " .. count .. " Data Berhasil.")
+    else
+        gg.toast("⚠️ Tidak ada data cocok di Saved List.")
+    end
+end
+
+-- ========================================================
+-- LOGIKA 2: BLOOM AND BUZZ
+-- ========================================================
+function logicBloomBuzz()
+    local items = gg.getListItems()
+    if #items == 0 then
+        gg.alert("❌ Saved List kosong!")
+        return
+    end
+
+    local updateList = {}
+    local count = 0
+
+    for i, v in ipairs(items) do
+        local needsUpdate = false
+        
+        -- Silahkan ubah nilai di bawah ini khusus untuk Bloom and Buzz
+        if v.name == "HANZ DATA 1" then 
+            v.value = "61725422h"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 2" then 
+            v.value = "6F4A6E69h"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 3" then 
+            v.value = "656E7275h"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 4" then 
+            v.value = "6B6F5479h"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 5" then 
+            v.value = "00006E65h"
+            needsUpdate = true
+        elseif v.name == "HANZ DATA 6" then 
+            v.value = "00000000"
+            needsUpdate = true
+        elseif v.name == "HANZ NILAI POINTER" then 
+            v.value = "0"
+            needsUpdate = true
+        elseif v.name == "HANZ NILAI" then 
+            v.value = "5000"
+            needsUpdate = true
+        end
+
+        if needsUpdate then
+            v.freeze = true 
+            table.insert(updateList, v)
+            count = count + 1
+        end
+    end
+
+    if #updateList > 0 then
+        gg.setValues(updateList)
+        gg.addListItems(updateList) 
+        gg.toast("🐝 BLOOM AND BUZZ: " .. count .. " Data Berhasil.")
+    else
+        gg.toast("⚠️ Tidak ada data cocok di Saved List.")
+    end
+end
+
+-- ========================================================
+-- TAMPILAN MENU
+-- ========================================================
+function mainMenu()
+    local menu = gg.choice({
+        "•FROZEN FORTUNE•",
+        "•BLOOM AND BUZZ•",
+        "❌ KELUAR"
+    }, nil, "          ✨ HANZ PROJECT ✨\nGAME: TOWNSHIP\n[  " .. sessionID .. "  ]\n\n━━━━━━━━━━━━━━━━━━━━━━━")
+
+    if menu == 1 then
+        loadingEffect()
+        logicFrozenFortune()
+    elseif menu == 2 then
+        loadingEffect()
+        logicBloomBuzz()
+    elseif menu == 3 then
+        os.exit()
+    end
+end
+
+-- Loop Skrip
+while true do
+    if gg.isVisible(true) then
+        gg.setVisible(false)
+        mainMenu()
+    end
+    gg.sleep(100)
+end
+
